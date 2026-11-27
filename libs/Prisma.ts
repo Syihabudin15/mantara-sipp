@@ -7,9 +7,9 @@ const adapter = new PrismaMariaDb({
   user: process.env.DATABASE_USER,
   password: process.env.DATABASE_PASSWORD,
   database: process.env.DATABASE_NAME,
-  connectionLimit: process.env.CONNECTION_LIMIT
-    ? parseInt(process.env.CONNECTION_LIMIT)
-    : 30,
+  connectionLimit: process.env.DATABASE_LIMIT
+    ? parseInt(process.env.DATABASE_LIMIT)
+    : 5,
 });
 const prisma = new PrismaClient({ adapter });
 
