@@ -1,6 +1,5 @@
-import { createPrismaClient } from "../libs/Prisma";
 import bcrypt from "bcrypt";
-const prisma = createPrismaClient();
+import prisma from "../libs/Prisma";
 
 async function main() {
   const role = await prisma.role.upsert({
