@@ -15,7 +15,7 @@ export const createPrismaClient = () => {
   const connectionLimit = Number(
     url.searchParams.get("connectionlimit") ??
       url.searchParams.get("connection_limit") ??
-      0,
+      1,
   );
   const adapter = new PrismaMariaDb({
     host: url.hostname,
