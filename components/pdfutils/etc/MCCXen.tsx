@@ -459,14 +459,7 @@ export const MCCXen = ({ data }: { data: IDapem }) => {
                   borderRight: "1px solid gray",
                   minHeight: 120,
                 }}
-              >
-                <Text>{data.slik_desc ? slik?.desc : ""}</Text>
-                <Text>
-                  {data.slik_desc
-                    ? `By ${slik?.name}, at ${moment(slik?.date).format("DD/MM/YYYY HH:mm")}`
-                    : ""}
-                </Text>
-              </View>
+              ></View>
               <Text style={{ padding: 5 }}>KABAG KREDIT</Text>
             </View>
           </View>
