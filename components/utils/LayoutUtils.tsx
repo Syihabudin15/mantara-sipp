@@ -5,11 +5,7 @@ import Link from "next/link";
 import moment from "moment";
 import { IDapem, IViewFiles } from "@/libs/IInterfaces";
 import { FormInput } from "..";
-import {
-  GetDetailDapem,
-  GetFullAge,
-  IDRFormat,
-} from "./PembiayaanUtil";
+import { GetDetailDapem, GetFullAge, IDRFormat } from "./PembiayaanUtil";
 import {
   DollarCircleOutlined,
   FolderOpenOutlined,
@@ -24,6 +20,10 @@ import dynamic from "next/dynamic";
 const MAUKStandar = dynamic(
   () =>
     import("@/components/pdfutils/etc/MAUKStandar").then((d) => d.MAUKStandar),
+  { ssr: false, loading: () => <>Load...</> },
+);
+const MCCXen = dynamic(
+  () => import("@/components/pdfutils/etc/MCCXen").then((d) => d.MCCXen),
   { ssr: false, loading: () => <>Load...</> },
 );
 
@@ -168,6 +168,20 @@ export const TabsFiles = ({
                 children: (
                   <div className="w-full h-112.5">
                     <MAUKStandar data={dapem} />
+                  </div>
+                ),
+              },
+            ]
+          : []),
+        ...(dapem &&
+        dapem.ProdukPembiayaan.Sumdan.code.toLowerCase().includes("xen")
+          ? [
+              {
+                key: "mcc",
+                label: "MCC",
+                children: (
+                  <div className="w-full h-112.5">
+                    <MCCXen data={dapem} />
                   </div>
                 ),
               },
