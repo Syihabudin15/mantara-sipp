@@ -119,42 +119,62 @@ export const MCCXen = ({ data }: { data: IDapem }) => {
                     flex: 1,
                     display: "flex",
                     flexDirection: "row",
-                    gap: 2,
+                    gap: 8,
                   }}
                 >
                   <View
-                    style={{ display: "flex", flexDirection: "row", gap: 1 }}
+                    style={{
+                      display: "flex",
+                      flexDirection: "row",
+                      gap: 2,
+                      alignItems: "center",
+                    }}
                   >
                     <View
                       style={{
-                        width: 10,
-                        height: 10,
                         border: "1px solid black",
+                        paddingLeft: 3,
+                        paddingRight: 3,
+                        lineHeight: 0,
                         display: "flex",
                         flexDirection: "row",
                         alignItems: "center",
                         justifyContent: "center",
+                        minWidth: 12,
+                        minHeight: 12,
                       }}
                     >
-                      {data.Debitur.group_skep === "PT. ASABRI" ? "V" : ""}
+                      <Text>
+                        {data.Debitur.group_skep === "PT. ASABRI" ? "V" : ""}
+                      </Text>
                     </View>
                     <Text>ASABRI</Text>
                   </View>
                   <View
-                    style={{ display: "flex", flexDirection: "row", gap: 1 }}
+                    style={{
+                      display: "flex",
+                      flexDirection: "row",
+                      gap: 2,
+                      alignItems: "center",
+                    }}
                   >
                     <View
                       style={{
-                        width: 10,
-                        height: 10,
                         border: "1px solid black",
+                        paddingLeft: 3,
+                        paddingRight: 3,
+                        lineHeight: 0,
                         display: "flex",
                         flexDirection: "row",
                         alignItems: "center",
                         justifyContent: "center",
+                        minWidth: 12,
+                        minHeight: 12,
                       }}
                     >
-                      {data.Debitur.group_skep === "PT. TASPEN" ? "V" : ""}
+                      <Text>
+                        {data.Debitur.group_skep === "PT. TASPEN" ? "V" : ""}
+                      </Text>
                     </View>
                     <Text>TASPEN</Text>
                   </View>
@@ -177,26 +197,36 @@ export const MCCXen = ({ data }: { data: IDapem }) => {
                     flex: 1,
                     display: "flex",
                     flexDirection: "row",
-                    gap: 2,
+                    gap: 8,
                   }}
                 >
                   {produkPembiayaans.map((produk) => (
                     <View
-                      style={{ display: "flex", flexDirection: "row", gap: 1 }}
+                      style={{
+                        display: "flex",
+                        flexDirection: "row",
+                        gap: 2,
+                        alignItems: "center",
+                      }}
                       key={produk.id}
                     >
                       <View
                         style={{
-                          width: 10,
-                          height: 10,
                           border: "1px solid black",
+                          paddingLeft: 3,
+                          paddingRight: 3,
+                          lineHeight: 0,
                           display: "flex",
                           flexDirection: "row",
                           alignItems: "center",
                           justifyContent: "center",
+                          minWidth: 12,
+                          minHeight: 12,
                         }}
                       >
-                        {data.produkPembiayaanId === produk.id ? "V" : ""}
+                        <Text>
+                          {data.produkPembiayaanId === produk.id ? "V" : ""}
+                        </Text>
                       </View>
                       <Text>{produk.name}</Text>
                     </View>
@@ -220,78 +250,108 @@ export const MCCXen = ({ data }: { data: IDapem }) => {
                     flex: 1,
                     display: "flex",
                     flexDirection: "row",
-                    gap: 2,
+                    gap: 8,
                   }}
                 >
                   <View
-                    style={{ display: "flex", flexDirection: "row", gap: 1 }}
+                    style={{
+                      display: "flex",
+                      flexDirection: "row",
+                      gap: 2,
+                      alignItems: "center",
+                    }}
                   >
                     <View
                       style={{
-                        width: 10,
-                        height: 10,
                         border: "1px solid black",
+                        paddingLeft: 3,
+                        paddingRight: 3,
+                        lineHeight: 0,
                         display: "flex",
                         flexDirection: "row",
                         alignItems: "center",
                         justifyContent: "center",
+                        minWidth: 12,
+                        minHeight: 12,
                       }}
                     >
-                      {data.JenisPembiayaan.name
-                        .replace(" ", "")
-                        .toLowerCase()
-                        .includes("tangan") ||
-                      data.JenisPembiayaan.name
-                        .replace(" ", "")
-                        .toLowerCase()
-                        .includes("onhand")
-                        ? "✓"
-                        : ""}
+                      <Text>
+                        {data.JenisPembiayaan.name
+                          .replace(" ", "")
+                          .toLowerCase()
+                          .includes("tangan") ||
+                        data.JenisPembiayaan.name
+                          .replace(" ", "")
+                          .toLowerCase()
+                          .includes("onhand")
+                          ? "V"
+                          : ""}
+                      </Text>
                     </View>
                     <Text>SK DITANGAN</Text>
                   </View>
                   <View
-                    style={{ display: "flex", flexDirection: "row", gap: 1 }}
+                    style={{
+                      display: "flex",
+                      flexDirection: "row",
+                      gap: 2,
+                      alignItems: "center",
+                    }}
                   >
                     <View
                       style={{
-                        width: 10,
-                        height: 10,
                         border: "1px solid black",
+                        paddingLeft: 3,
+                        paddingRight: 3,
+                        lineHeight: 0,
                         display: "flex",
                         flexDirection: "row",
                         alignItems: "center",
                         justifyContent: "center",
+                        minWidth: 12,
+                        minHeight: 12,
                       }}
                     >
-                      {data.JenisPembiayaan.name
-                        .toLowerCase()
-                        .includes("mutasi")
-                        ? "✓"
-                        : ""}
+                      <Text>
+                        {data.JenisPembiayaan.name
+                          .toLowerCase()
+                          .includes("mutasi")
+                          ? "V"
+                          : ""}
+                      </Text>
                     </View>
                     <Text>MUTASI</Text>
                   </View>
                   <View
-                    style={{ display: "flex", flexDirection: "row", gap: 1 }}
+                    style={{
+                      display: "flex",
+                      flexDirection: "row",
+                      gap: 2,
+                      alignItems: "center",
+                    }}
                   >
                     <View
                       style={{
-                        width: 10,
-                        height: 10,
                         border: "1px solid black",
+                        paddingLeft: 3,
+                        paddingRight: 3,
+                        lineHeight: 0,
                         display: "flex",
                         flexDirection: "row",
                         alignItems: "center",
                         justifyContent: "center",
+                        minWidth: 12,
+                        minHeight: 12,
                       }}
                     >
-                      {data.JenisPembiayaan.name
-                        .toLowerCase()
-                        .replace(" ", "")
-                        .includes("takeover")
-                        ? "✓"
-                        : ""}
+                      <Text>
+                        {data.JenisPembiayaan.name
+                          .toLowerCase()
+                          .replace(" ", "")
+                          .includes("takeover")
+                          ? "V"
+                          : ""}
+                      </Text>
                     </View>
                     <Text>TAKE OVER</Text>
                   </View>
