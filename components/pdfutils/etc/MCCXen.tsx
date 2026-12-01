@@ -136,7 +136,7 @@ export const MCCXen = ({ data }: { data: IDapem }) => {
                         justifyContent: "center",
                       }}
                     >
-                      {data.Debitur.group_skep === "PT. ASABRI" ? "✓" : ""}
+                      {data.Debitur.group_skep === "PT. ASABRI" ? "V" : ""}
                     </View>
                     <Text>ASABRI</Text>
                   </View>
@@ -154,7 +154,7 @@ export const MCCXen = ({ data }: { data: IDapem }) => {
                         justifyContent: "center",
                       }}
                     >
-                      {data.Debitur.group_skep === "PT. TASPEN" ? "✓" : ""}
+                      {data.Debitur.group_skep === "PT. TASPEN" ? "V" : ""}
                     </View>
                     <Text>TASPEN</Text>
                   </View>
@@ -180,7 +180,7 @@ export const MCCXen = ({ data }: { data: IDapem }) => {
                     gap: 2,
                   }}
                 >
-                  {produkPembiayaans.map((produk, index) => (
+                  {produkPembiayaans.map((produk) => (
                     <View
                       style={{ display: "flex", flexDirection: "row", gap: 1 }}
                       key={produk.id}
@@ -196,7 +196,7 @@ export const MCCXen = ({ data }: { data: IDapem }) => {
                           justifyContent: "center",
                         }}
                       >
-                        {data.produkPembiayaanId === produk.id ? "✓" : ""}
+                        {data.produkPembiayaanId === produk.id ? "V" : ""}
                       </View>
                       <Text>{produk.name}</Text>
                     </View>
@@ -422,6 +422,7 @@ export const MCCXen = ({ data }: { data: IDapem }) => {
                   width: "70%",
                   borderRight: "1px solid gray",
                   minHeight: 120,
+                  padding: 5,
                 }}
               >
                 <Text>{data.slik_desc ? slik?.desc : ""}</Text>
@@ -431,7 +432,9 @@ export const MCCXen = ({ data }: { data: IDapem }) => {
                     : ""}
                 </Text>
               </View>
-              <Text style={{ padding: 5 }}>CREDIT OFFICER</Text>
+              <Text style={{ padding: 5, textAlign: "center" }}>
+                CREDIT OFFICER
+              </Text>
             </View>
             <Text
               style={{
@@ -460,7 +463,9 @@ export const MCCXen = ({ data }: { data: IDapem }) => {
                   minHeight: 120,
                 }}
               ></View>
-              <Text style={{ padding: 5 }}>KABAG KREDIT</Text>
+              <Text style={{ padding: 5, textAlign: "center" }}>
+                KABAG KREDIT
+              </Text>
             </View>
           </View>
         </Page>
