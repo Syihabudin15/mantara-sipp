@@ -754,7 +754,7 @@ export default function Page() {
         title: "Alamat",
         dataIndex: "addr",
         key: "addr",
-        width: 150,
+        width: 200,
         render(value, record) {
           return (
             <div>
@@ -804,7 +804,7 @@ export default function Page() {
                 {record.aw_name} | {record.aw_nik}
               </div>
               <div className="opacity-80 text-xs">
-                {record.aw_birthplace}{" "}
+                {record.aw_birthplace},{" "}
                 {moment(record.aw_birthdate).format("DD/MM/YYYY")}
               </div>
             </div>
@@ -1024,11 +1024,13 @@ export default function Page() {
   }, []);
 
   const handleExportExcel = useCallback(() => {
-    notification.error({ title: "Error", message: "Internal Server Error" });
-    ExportToExcel(
-      [{ sheetname: "alldata", data: MappingToExcelDapem(pageProps.data) }],
-      "nominatif",
-    );
+    setTimeout(() => {
+      notification.error({ title: "Error", message: "Internal Server Error" });
+    }, 1000);
+    // ExportToExcel(
+    //   [{ sheetname: "alldata", data: MappingToExcelDapem(pageProps.data) }],
+    //   "nominatif",
+    // );
   }, [pageProps.data]);
 
   return (
