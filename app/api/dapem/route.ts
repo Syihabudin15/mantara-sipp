@@ -275,6 +275,7 @@ export const GET = async (request: NextRequest) => {
                 tmt_skep: true,
                 date_skep: true,
                 job_year: true,
+                name_skep: true,
               },
             }
           : true,
