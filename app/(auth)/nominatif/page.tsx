@@ -758,12 +758,11 @@ export default function Page() {
           return (
             <div>
               <div className="opacity-80 text-xs">
-                {record.Debitur.address}, {record.Debitur.ward},{" "}
-                {record.Debitur.district}
+                {record.Debitur.address}, {record.Debitur.ward}
               </div>
               <div className="opacity-80 text-xs">
-                {record.Debitur.city}, {record.Debitur.province}{" "}
-                {record.Debitur.pos_code}
+                {record.Debitur.district}, {record.Debitur.city},{" "}
+                {record.Debitur.province} {record.Debitur.pos_code}
               </div>
             </div>
           );
