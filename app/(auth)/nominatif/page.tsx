@@ -769,13 +769,12 @@ export default function Page() {
         },
       },
       {
-        title: "Pekerjaan, Rumah & Ibu",
+        title: "Rumah & Ibu Kandung",
         dataIndex: "telp",
         key: "telp",
         render(value, record) {
           return (
             <div>
-              <div>{record.job}</div>
               <div className="opacity-80 text-xs">
                 {record.house_status} | {record.house_year}
               </div>
