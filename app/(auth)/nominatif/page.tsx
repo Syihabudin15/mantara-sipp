@@ -754,14 +754,16 @@ export default function Page() {
         title: "Alamat",
         dataIndex: "addr",
         key: "addr",
-        width: 200,
         render(value, record) {
           return (
             <div>
               <div className="opacity-80 text-xs">
-                {record.Debitur.address} {record.Debitur.ward}{" "}
-                {record.Debitur.district} {record.Debitur.city}{" "}
-                {record.Debitur.province} {record.Debitur.pos_code}
+                {record.Debitur.address}, {record.Debitur.ward},{" "}
+                {record.Debitur.district}
+              </div>
+              <div className="opacity-80 text-xs">
+                {record.Debitur.city}, {record.Debitur.province}{" "}
+                {record.Debitur.pos_code}
               </div>
             </div>
           );
