@@ -3,14 +3,33 @@
 import { ViewFiles } from "@/components";
 import { useUser } from "@/components/UserContext";
 import {
-  ExportToExcel, FilterData, GetBerkasStatusTag, GetDroppingStatusTag, MappingToExcelDapem, } from "@/components/utils/CompUtils";
+  ExportToExcel,
+  FilterData,
+  GetBerkasStatusTag,
+  GetDroppingStatusTag,
+  MappingToExcelDapem,
+} from "@/components/utils/CompUtils";
 import { DetailDapem } from "@/components/utils/LayoutUtils";
 import { GetDetailDapem, IDRFormat } from "@/components/utils/PembiayaanUtil";
 import {
-  IActionTable, IAgentFronting, IDapem, IPageProps, IPayOffice, IViewFiles, } from "@/libs/IInterfaces";
+  IActionTable,
+  IAgentFronting,
+  IDapem,
+  IPageProps,
+  IPayOffice,
+  IViewFiles,
+} from "@/libs/IInterfaces";
 
 import {
-  ArrowRightOutlined, BankOutlined, FileFilled, FileProtectOutlined, FolderOutlined, PayCircleOutlined, PrinterOutlined, SwapOutlined, } from "@ant-design/icons";
+  ArrowRightOutlined,
+  BankOutlined,
+  FileFilled,
+  FileProtectOutlined,
+  FolderOutlined,
+  PayCircleOutlined,
+  PrinterOutlined,
+  SwapOutlined,
+} from "@ant-design/icons";
 import { type JenisPembiayaan, type Sumdan } from "@/generated/prisma/client";
 import {
   App,
@@ -64,61 +83,65 @@ export default function Page() {
     open: false,
     data: [],
   });
-  const { modal } = App.useApp();
+  const { modal, notification } = App.useApp();
 
   // OPTIMASI 1: Amankan fungsi fetch dengan useCallback agar referensinya stabil
-  const getData = useCallback(async (signal?: AbortSignal) => {
-    setLoading(true);
-    try {
-      const params = new URLSearchParams({
-        page: pageProps.page.toString(),
-        limit: pageProps.limit.toString(),
-        approv_status: "DISETUJUI",
-        ...(pageProps.search && { search: pageProps.search }),
-        ...(pageProps.sumdanId && { sumdanId: pageProps.sumdanId }),
-        ...(pageProps.jenisPembiayaanId && {
-          jenisPembiayaanId: pageProps.jenisPembiayaanId,
-        }),
-        ...(pageProps.document_status && {
-          document_status: pageProps.document_status,
-        }),
-        ...(pageProps.guarantee_status && {
-          guarantee_status: pageProps.guarantee_status,
-        }),
-        ...(pageProps.agentFrontingId && {
-          agentFrontingId: pageProps.agentFrontingId,
-        }),
-        ...(pageProps.payOfficeId && { payOfficeId: pageProps.payOfficeId }),
-        ...(pageProps.backdate && { backdate: pageProps.backdate }),
-        includes: "nominatif",
-      });
+  const getData = useCallback(
+    async (signal?: AbortSignal) => {
+      setLoading(true);
+      try {
+        const params = new URLSearchParams({
+          page: pageProps.page.toString(),
+          limit: pageProps.limit.toString(),
+          approv_status: "DISETUJUI",
+          ...(pageProps.search && { search: pageProps.search }),
+          ...(pageProps.sumdanId && { sumdanId: pageProps.sumdanId }),
+          ...(pageProps.jenisPembiayaanId && {
+            jenisPembiayaanId: pageProps.jenisPembiayaanId,
+          }),
+          ...(pageProps.document_status && {
+            document_status: pageProps.document_status,
+          }),
+          ...(pageProps.guarantee_status && {
+            guarantee_status: pageProps.guarantee_status,
+          }),
+          ...(pageProps.agentFrontingId && {
+            agentFrontingId: pageProps.agentFrontingId,
+          }),
+          ...(pageProps.payOfficeId && { payOfficeId: pageProps.payOfficeId }),
+          ...(pageProps.backdate && { backdate: pageProps.backdate }),
+          includes: "nominatif",
+        });
 
-      const res = await fetch(`/api/dapem?${params.toString()}`, { signal });
-      if (!res.ok) throw new Error("Gagal memuat data nominatif.");
-      const json = await res.json();
-      if (signal?.aborted) return;
-      setPageProps((prev) => ({
-        ...prev,
-        data: json.data,
-        total: json.total,
-      }));
-    } catch (err) {
-      if (!signal?.aborted) console.error("Failed to fetch nominatif data", err);
-    } finally {
-      if (!signal?.aborted) setLoading(false);
-    }
-  }, [
-    pageProps.page,
-    pageProps.limit,
-    pageProps.search,
-    pageProps.sumdanId,
-    pageProps.jenisPembiayaanId,
-    pageProps.document_status,
-    pageProps.guarantee_status,
-    pageProps.agentFrontingId,
-    pageProps.payOfficeId,
-    pageProps.backdate,
-  ]);
+        const res = await fetch(`/api/dapem?${params.toString()}`, { signal });
+        if (!res.ok) throw new Error("Gagal memuat data nominatif.");
+        const json = await res.json();
+        if (signal?.aborted) return;
+        setPageProps((prev) => ({
+          ...prev,
+          data: json.data,
+          total: json.total,
+        }));
+      } catch (err) {
+        if (!signal?.aborted)
+          console.error("Failed to fetch nominatif data", err);
+      } finally {
+        if (!signal?.aborted) setLoading(false);
+      }
+    },
+    [
+      pageProps.page,
+      pageProps.limit,
+      pageProps.search,
+      pageProps.sumdanId,
+      pageProps.jenisPembiayaanId,
+      pageProps.document_status,
+      pageProps.guarantee_status,
+      pageProps.agentFrontingId,
+      pageProps.payOfficeId,
+      pageProps.backdate,
+    ],
+  );
 
   // OPTIMASI 2: Gabungkan trigger pemanggilan getData ke dalam satu debounced-effect terpusat
   // Ini mencegah request ganda (duplicate requests) saat parameter berubah bersamaan
@@ -192,7 +215,9 @@ export default function Page() {
 
   const calculatedDetails = useMemo(
     () =>
-      new Map(pageProps.data.map((record) => [record.id, GetDetailDapem(record)])),
+      new Map(
+        pageProps.data.map((record) => [record.id, GetDetailDapem(record)]),
+      ),
     [pageProps.data],
   );
 
@@ -682,6 +707,182 @@ export default function Page() {
         },
       },
       {
+        title: "NIK & Kelahiran",
+        dataIndex: "nik",
+        key: "nik",
+        render(value, record) {
+          return (
+            <div>
+              <div>{record.Debitur.nik}</div>
+              <div className="opacity-80 text-xs">
+                {record.Debitur.birthplace},{" "}
+                {moment(record.Debitur.birthdate).format("DD/MM/YYYY")}
+              </div>
+            </div>
+          );
+        },
+      },
+      {
+        title: "Agama & JK & Studi",
+        dataIndex: "religi",
+        key: "religi",
+        render(value, record) {
+          return (
+            <div>
+              <div>{record.Debitur.religion}</div>
+              <div className="opacity-80 text-xs">
+                {record.Debitur.gender} | {record.Debitur.education}
+              </div>
+            </div>
+          );
+        },
+      },
+      {
+        title: "Telp & NPWP",
+        dataIndex: "telp",
+        key: "telp",
+        render(value, record) {
+          return (
+            <div>
+              <div>{record.Debitur.phone}</div>
+              <div className="opacity-80 text-xs">{record.Debitur.npwp}</div>
+            </div>
+          );
+        },
+      },
+      {
+        title: "Alamat",
+        dataIndex: "addr",
+        key: "addr",
+        width: 150,
+        render(value, record) {
+          return (
+            <div>
+              <div className="opacity-80 text-xs">
+                {record.Debitur.address} {record.Debitur.ward}{" "}
+                {record.Debitur.district} {record.Debitur.city}{" "}
+                {record.Debitur.province} {record.Debitur.pos_code}
+              </div>
+            </div>
+          );
+        },
+      },
+      {
+        title: "Pekerjaan, Rumah & Ibu",
+        dataIndex: "telp",
+        key: "telp",
+        render(value, record) {
+          return (
+            <div>
+              <div>{record.job}</div>
+              <div className="opacity-80 text-xs">
+                {record.house_status} | {record.house_year}
+              </div>
+              <div className="opacity-80 text-xs">
+                {record.Debitur.mother_name}
+              </div>
+            </div>
+          );
+        },
+      },
+      {
+        title: "Sts Kawin",
+        dataIndex: "kwn",
+        key: "kwn",
+        render(value, record) {
+          return <div>{record.marriage_status}</div>;
+        },
+      },
+      {
+        title: "Ahliwaris",
+        dataIndex: "aw",
+        key: "aw",
+        render(value, record) {
+          return (
+            <div>
+              <div>
+                {record.aw_name} | {record.aw_nik}
+              </div>
+              <div className="opacity-80 text-xs">
+                {record.aw_birthplace}{" "}
+                {moment(record.aw_birthdate).format("DD/MM/YYYY")}
+              </div>
+            </div>
+          );
+        },
+      },
+      {
+        title: "Detail Ahliwaris",
+        dataIndex: "awd",
+        key: "awd",
+        render(value, record) {
+          return (
+            <div>
+              <div>
+                {record.aw_job} | {record.aw_phone}
+              </div>
+              <div className="opacity-80 text-xs">{record.aw_address}</div>
+            </div>
+          );
+        },
+      },
+      {
+        title: "Keluarga",
+        dataIndex: "klg",
+        key: "klg",
+        render(value, record) {
+          return (
+            <div>
+              <div>
+                {record.f_name} | {record.f_relate}
+              </div>
+              <div className="opacity-80 text-xs">{record.f_phone}</div>
+              <div className="opacity-80 text-xs">{record.f_address}</div>
+            </div>
+          );
+        },
+      },
+      {
+        title: "Data Pensiun",
+        dataIndex: "pns",
+        key: "pns",
+        render(value, record) {
+          return (
+            <div>
+              <div>{record.Debitur.name_skep}</div>
+              <div className="opacity-80 text-xs">
+                {record.nopen} | {record.Debitur.name_skep}
+              </div>
+              <div className="opacity-80 text-xs">
+                TMT {moment(record.Debitur.tmt_skep).format("DD/MM/YYYY")} |{" "}
+                {moment(record.Debitur.date_skep).format("DD/MM/YYYY")}
+              </div>
+            </div>
+          );
+        },
+      },
+      {
+        title: "Data Pensiun",
+        dataIndex: "pend",
+        key: "pend",
+        render(value, record) {
+          return (
+            <div>
+              <div>
+                Gol {record.Debitur.group_skep} | Pangkat{" "}
+                {record.Debitur.rank_skep}
+              </div>
+              <div className="opacity-80 text-xs">
+                Penerbit {record.Debitur.publisher_skep}
+              </div>
+              <div className="opacity-80 text-xs">
+                Masa Kerja {record.Debitur.job_year}
+              </div>
+            </div>
+          );
+        },
+      },
+      {
         title: "Created",
         dataIndex: "created_at",
         key: "created_at",
@@ -709,9 +910,7 @@ export default function Page() {
                 icon={<FolderOutlined />}
                 type="primary"
                 size="small"
-                onClick={() =>
-                  void openDapemDetails(record)
-                }
+                onClick={() => void openDapemDetails(record)}
                 loading={detailLoading}
               ></Button>
             </Tooltip>
@@ -825,6 +1024,7 @@ export default function Page() {
   }, []);
 
   const handleExportExcel = useCallback(() => {
+    notification.error({ title: "Error", message: "Internal Server Error" });
     ExportToExcel(
       [{ sheetname: "alldata", data: MappingToExcelDapem(pageProps.data) }],
       "nominatif",
