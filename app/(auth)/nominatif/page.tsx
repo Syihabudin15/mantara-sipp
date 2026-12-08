@@ -851,7 +851,7 @@ export default function Page() {
             <div>
               <div>{record.Debitur.name_skep}</div>
               <div className="opacity-80 text-xs">
-                {record.nopen} | {record.Debitur.name_skep}
+                {record.nopen} | {record.Debitur.no_skep}
               </div>
               <div className="opacity-80 text-xs">
                 TMT {moment(record.Debitur.tmt_skep).format("DD/MM/YYYY")} |{" "}
@@ -869,11 +869,10 @@ export default function Page() {
           return (
             <div>
               <div>
-                Gol {record.Debitur.group_skep} | Pangkat{" "}
-                {record.Debitur.rank_skep}
+                {record.Debitur.group_skep} | {record.Debitur.rank_skep}
               </div>
               <div className="opacity-80 text-xs">
-                Penerbit {record.Debitur.publisher_skep}
+                {record.Debitur.publisher_skep}
               </div>
               <div className="opacity-80 text-xs">
                 Masa Kerja {record.Debitur.job_year}
