@@ -7,7 +7,7 @@ import {
   FilterData,
   GetBerkasStatusTag,
   GetDroppingStatusTag,
-  MappingToExcelDapem,
+  MappingToNominatif,
 } from "@/components/utils/CompUtils";
 import { DetailDapem } from "@/components/utils/LayoutUtils";
 import { GetDetailDapem, IDRFormat } from "@/components/utils/PembiayaanUtil";
@@ -83,7 +83,7 @@ export default function Page() {
     open: false,
     data: [],
   });
-  const { modal, notification } = App.useApp();
+  const { modal } = App.useApp();
 
   // OPTIMASI 1: Amankan fungsi fetch dengan useCallback agar referensinya stabil
   const getData = useCallback(
@@ -1024,7 +1024,7 @@ export default function Page() {
 
   const handleExportExcel = useCallback(() => {
     ExportToExcel(
-      [{ sheetname: "alldata", data: MappingToExcelDapem(pageProps.data) }],
+      [{ sheetname: "alldata", data: MappingToNominatif(pageProps.data) }],
       "nominatif",
     );
   }, [pageProps.data]);
