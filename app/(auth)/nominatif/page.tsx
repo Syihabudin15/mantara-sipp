@@ -1023,13 +1023,10 @@ export default function Page() {
   }, []);
 
   const handleExportExcel = useCallback(() => {
-    setTimeout(() => {
-      notification.error({ title: "Error", message: "Internal Server Error" });
-    }, 1000);
-    // ExportToExcel(
-    //   [{ sheetname: "alldata", data: MappingToExcelDapem(pageProps.data) }],
-    //   "nominatif",
-    // );
+    ExportToExcel(
+      [{ sheetname: "alldata", data: MappingToExcelDapem(pageProps.data) }],
+      "nominatif",
+    );
   }, [pageProps.data]);
 
   return (
