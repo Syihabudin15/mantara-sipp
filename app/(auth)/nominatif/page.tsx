@@ -48,6 +48,7 @@ import {
 import dayjs from "dayjs";
 import moment from "moment";
 import { useEffect, useState, useCallback, useMemo } from "react";
+import { useAccess } from "@/libs/Permission";
 const { RangePicker } = DatePicker;
 const { Paragraph } = Typography;
 
@@ -84,6 +85,7 @@ export default function Page() {
     data: [],
   });
   const { modal } = App.useApp();
+  const { hasAccess } = useAccess("/nominatif");
 
   // OPTIMASI 1: Amankan fungsi fetch dengan useCallback agar referensinya stabil
   const getData = useCallback(
@@ -1329,6 +1331,7 @@ export default function Page() {
           data={selected.selected}
           key={"detail" + selected.selected.id}
           allowprogres={true}
+          allowfiles={hasAccess("detail")}
         />
       )}
       <ViewFiles

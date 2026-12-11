@@ -103,10 +103,12 @@ export const TabsFiles = ({
   data,
   allowprogres,
   dapem,
+  allowfiles,
 }: {
   data: IViewFiles;
   allowprogres?: boolean;
   dapem?: IDapem;
+  allowfiles?: boolean;
 }) => {
   const items = data.data.map((d, i) => ({
     key: d.url + i,
@@ -144,7 +146,7 @@ export const TabsFiles = ({
   return (
     <Tabs
       items={[
-        ...items,
+        ...(allowfiles ? items : []),
         ...(dapem && dapem.geolocation
           ? [
               {
@@ -207,11 +209,13 @@ export const DetailDapem = ({
   setOpen,
   data,
   allowprogres,
+  allowfiles,
 }: {
   open: boolean;
   setOpen: Function;
   data: IDapem;
   allowprogres?: boolean;
+  allowfiles?: boolean;
 }) => {
   const detail = GetDetailDapem(data);
 
@@ -1319,6 +1323,7 @@ export const DetailDapem = ({
             }}
             allowprogres={allowprogres}
             dapem={data}
+            allowfiles={allowfiles}
           />
         </div>
       </div>

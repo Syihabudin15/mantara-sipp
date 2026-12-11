@@ -2,7 +2,11 @@
 
 import { useMemo, useEffect, useState, useCallback, useId } from "react";
 import moment from "moment";
-import { EDapemStatus, type JenisPembiayaan, type Sumdan } from "@/generated/prisma/browser";
+import {
+  EDapemStatus,
+  type JenisPembiayaan,
+  type Sumdan,
+} from "@/generated/prisma/browser";
 import {
   App,
   Button,
@@ -120,72 +124,76 @@ export default function Page() {
   const { modal } = App.useApp();
   const currentPath =
     typeof window !== "undefined" ? window.location.pathname : "/tmftb";
-  const { hasAccess } = useAccess(currentPath);
+  const { hasAccess, crossAccess } = useAccess(currentPath);
   const user = useUser();
 
   // Membungkus fetch data utama dengan useCallback
-  const getData = useCallback(async (signal?: AbortSignal) => {
-    setLoading(true);
-    const params = new URLSearchParams({
-      page: pageProps.page.toString(),
-      limit: pageProps.limit.toString(),
-      approv_status: "DISETUJUI",
-      includes: "tmftb",
-      ...(pageProps.search && { search: pageProps.search }),
-      ...(pageProps.sumdanId && { sumdanId: pageProps.sumdanId }),
-      ...(pageProps.jenisPembiayaanId && {
-        jenisPembiayaanId: pageProps.jenisPembiayaanId,
-      }),
-      ...(pageProps.takeover_status && {
-        takeover_status: pageProps.takeover_status,
-      }),
-      ...(pageProps.mutasi_status && {
-        mutasi_status: pageProps.mutasi_status,
-      }),
-      ...(pageProps.flagging_status && {
-        flagging_status: pageProps.flagging_status,
-      }),
-      ...(pageProps.cash_status && { cash_status: pageProps.cash_status }),
-      ...(pageProps.payOfficeId && { payOfficeId: pageProps.payOfficeId }),
-      ...(pageProps.agentFrontingId && {
-        agentFrontingId: pageProps.agentFrontingId,
-      }),
-      ...(pageProps.dropping_status && {
-        dropping_status: pageProps.dropping_status,
-      }),
-      ...(pageProps.backdate && { backdate: pageProps.backdate }),
-    });
+  const getData = useCallback(
+    async (signal?: AbortSignal) => {
+      setLoading(true);
+      const params = new URLSearchParams({
+        page: pageProps.page.toString(),
+        limit: pageProps.limit.toString(),
+        approv_status: "DISETUJUI",
+        includes: "tmftb",
+        ...(pageProps.search && { search: pageProps.search }),
+        ...(pageProps.sumdanId && { sumdanId: pageProps.sumdanId }),
+        ...(pageProps.jenisPembiayaanId && {
+          jenisPembiayaanId: pageProps.jenisPembiayaanId,
+        }),
+        ...(pageProps.takeover_status && {
+          takeover_status: pageProps.takeover_status,
+        }),
+        ...(pageProps.mutasi_status && {
+          mutasi_status: pageProps.mutasi_status,
+        }),
+        ...(pageProps.flagging_status && {
+          flagging_status: pageProps.flagging_status,
+        }),
+        ...(pageProps.cash_status && { cash_status: pageProps.cash_status }),
+        ...(pageProps.payOfficeId && { payOfficeId: pageProps.payOfficeId }),
+        ...(pageProps.agentFrontingId && {
+          agentFrontingId: pageProps.agentFrontingId,
+        }),
+        ...(pageProps.dropping_status && {
+          dropping_status: pageProps.dropping_status,
+        }),
+        ...(pageProps.backdate && { backdate: pageProps.backdate }),
+      });
 
-    try {
-      const res = await fetch(`/api/dapem?${params.toString()}`, { signal });
-      if (!res.ok) throw new Error("Gagal memuat data TMFTB.");
-      const json = await res.json();
-      if (signal?.aborted) return;
-      setPageProps((prev) => ({
-        ...prev,
-        data: json.data || [],
-        total: json.total || 0,
-      }));
-    } catch (error) {
-      if (!signal?.aborted) console.error("Failed to fetch TMFTB data:", error);
-    } finally {
-      if (!signal?.aborted) setLoading(false);
-    }
-  }, [
-    pageProps.page,
-    pageProps.limit,
-    pageProps.search,
-    pageProps.sumdanId,
-    pageProps.jenisPembiayaanId,
-    pageProps.dropping_status,
-    pageProps.takeover_status,
-    pageProps.mutasi_status,
-    pageProps.cash_status,
-    pageProps.flagging_status,
-    pageProps.agentFrontingId,
-    pageProps.payOfficeId,
-    pageProps.backdate,
-  ]);
+      try {
+        const res = await fetch(`/api/dapem?${params.toString()}`, { signal });
+        if (!res.ok) throw new Error("Gagal memuat data TMFTB.");
+        const json = await res.json();
+        if (signal?.aborted) return;
+        setPageProps((prev) => ({
+          ...prev,
+          data: json.data || [],
+          total: json.total || 0,
+        }));
+      } catch (error) {
+        if (!signal?.aborted)
+          console.error("Failed to fetch TMFTB data:", error);
+      } finally {
+        if (!signal?.aborted) setLoading(false);
+      }
+    },
+    [
+      pageProps.page,
+      pageProps.limit,
+      pageProps.search,
+      pageProps.sumdanId,
+      pageProps.jenisPembiayaanId,
+      pageProps.dropping_status,
+      pageProps.takeover_status,
+      pageProps.mutasi_status,
+      pageProps.cash_status,
+      pageProps.flagging_status,
+      pageProps.agentFrontingId,
+      pageProps.payOfficeId,
+      pageProps.backdate,
+    ],
+  );
 
   // Debounce data fetching
   useEffect(() => {
@@ -248,7 +256,9 @@ export default function Page() {
 
   const calculatedDetails = useMemo(
     () =>
-      new Map(pageProps.data.map((record) => [record.id, GetDetailDapem(record)])),
+      new Map(
+        pageProps.data.map((record) => [record.id, GetDetailDapem(record)]),
+      ),
     [pageProps.data],
   );
 
@@ -803,9 +813,7 @@ export default function Page() {
                 icon={<FolderOutlined />}
                 type="primary"
                 size="small"
-                onClick={() =>
-                  void openDapemDetails(record)
-                }
+                onClick={() => void openDapemDetails(record)}
                 loading={detailLoading}
               />
             </Tooltip>
@@ -847,44 +855,49 @@ export default function Page() {
     );
   }, [pageProps.data]);
 
-  const handleTableSummary = useCallback((pageData: readonly IDapem[]) => {
-    const totalPlafond = pageData.reduce(
-      (acc, item) => acc + (item.plafond || 0),
-      0,
-    );
-    const angsSumdan = pageData.reduce(
-      (acc, item) =>
-        acc + (calculatedDetails.get(item.id)!.detail.angsuran_sumdan || 0),
-      0,
-    );
-    const totalAngs = pageData.reduce(
-      (acc, item) => acc + (calculatedDetails.get(item.id)!.angsuran || 0),
-      0,
-    );
-    const admAngsuran = Math.ceil(totalAngs - angsSumdan);
+  const handleTableSummary = useCallback(
+    (pageData: readonly IDapem[]) => {
+      const totalPlafond = pageData.reduce(
+        (acc, item) => acc + (item.plafond || 0),
+        0,
+      );
+      const angsSumdan = pageData.reduce(
+        (acc, item) =>
+          acc + (calculatedDetails.get(item.id)!.detail.angsuran_sumdan || 0),
+        0,
+      );
+      const totalAngs = pageData.reduce(
+        (acc, item) => acc + (calculatedDetails.get(item.id)!.angsuran || 0),
+        0,
+      );
+      const admAngsuran = Math.ceil(totalAngs - angsSumdan);
 
-    return (
-      <Table.Summary.Row className="text-xs bg-blue-400">
-        <Table.Summary.Cell index={0} colSpan={2} className="text-center">
-          <b>SUMMARY</b>
-        </Table.Summary.Cell>
-        <Table.Summary.Cell index={3} className="text-center">
-          <b>{IDRFormat(totalPlafond)}</b>
-        </Table.Summary.Cell>
-        <Table.Summary.Cell index={4} className="text-center font-bold">
-          <div>
-            {IDRFormat(angsSumdan)} + {IDRFormat(admAngsuran)}
-          </div>
-          <div className="border-t border-gray-500">{IDRFormat(totalAngs)}</div>
-        </Table.Summary.Cell>
-        <Table.Summary.Cell
-          index={5}
-          colSpan={14}
-          className="text-center font-bold"
-        />
-      </Table.Summary.Row>
-    );
-  }, [calculatedDetails]);
+      return (
+        <Table.Summary.Row className="text-xs bg-blue-400">
+          <Table.Summary.Cell index={0} colSpan={2} className="text-center">
+            <b>SUMMARY</b>
+          </Table.Summary.Cell>
+          <Table.Summary.Cell index={3} className="text-center">
+            <b>{IDRFormat(totalPlafond)}</b>
+          </Table.Summary.Cell>
+          <Table.Summary.Cell index={4} className="text-center font-bold">
+            <div>
+              {IDRFormat(angsSumdan)} + {IDRFormat(admAngsuran)}
+            </div>
+            <div className="border-t border-gray-500">
+              {IDRFormat(totalAngs)}
+            </div>
+          </Table.Summary.Cell>
+          <Table.Summary.Cell
+            index={5}
+            colSpan={14}
+            className="text-center font-bold"
+          />
+        </Table.Summary.Row>
+      );
+    },
+    [calculatedDetails],
+  );
 
   return (
     <Card
@@ -1134,6 +1147,7 @@ export default function Page() {
           data={selected.selected}
           key={`detail${selected.selected.id}`}
           allowprogres
+          allowfiles={crossAccess("detail", "/nominatif")}
         />
       )}
       <ViewFiles

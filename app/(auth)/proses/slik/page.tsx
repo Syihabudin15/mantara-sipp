@@ -70,7 +70,7 @@ export default function Page() {
   const [sumdans, setSumdans] = useState<Sumdan[]>([]);
   const [jeniss, setJeniss] = useState<JenisPembiayaan[]>([]);
   const { modal } = App.useApp();
-  const { hasAccess } = useAccess(
+  const { hasAccess, crossAccess } = useAccess(
     window ? window.location.pathname : "/proses/slik",
   );
   const user = useUser();
@@ -580,6 +580,7 @@ export default function Page() {
           }
           data={selected.selected}
           key={"detail" + selected.selected.id}
+          allowfiles={crossAccess("detail", "/nominatif")}
         />
       )}
       {selected.selected && selected.proses && (

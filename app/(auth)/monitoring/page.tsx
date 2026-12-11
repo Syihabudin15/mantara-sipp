@@ -121,63 +121,66 @@ export default function Page() {
 
   const currentPath =
     typeof window !== "undefined" ? window.location.pathname : "/pendingdata";
-  const { hasAccess } = useAccess(currentPath);
+  const { hasAccess, crossAccess } = useAccess(currentPath);
   const user = useUser();
   const [views, setViews] = useState<IViewFiles>({ open: false, data: [] });
 
   // 1. Fetch data utama dibungkus useCallback agar stabil
-  const getData = useCallback(async (signal?: AbortSignal) => {
-    setLoading(true);
-    try {
-      const params = new URLSearchParams({
-        page: pageProps.page.toString(),
-        limit: pageProps.limit.toString(),
-        includes: "monitoring",
-        ...(pageProps.search && { search: pageProps.search }),
-        ...(pageProps.sumdanId && { sumdanId: pageProps.sumdanId }),
-        ...(pageProps.backdate && { backdate: pageProps.backdate }),
-        ...(pageProps.jenisPembiayaanId && {
-          jenisPembiayaanId: pageProps.jenisPembiayaanId,
-        }),
-        ...(pageProps.agentFrontingId && {
-          agentFrontingId: pageProps.agentFrontingId,
-        }),
-        ...(pageProps.dropping_status && {
-          dropping_status: pageProps.dropping_status,
-        }),
-        ...(pageProps.groupskep && {
-          groupskep: pageProps.groupskep,
-        }),
-        // includes: "true",
-      });
+  const getData = useCallback(
+    async (signal?: AbortSignal) => {
+      setLoading(true);
+      try {
+        const params = new URLSearchParams({
+          page: pageProps.page.toString(),
+          limit: pageProps.limit.toString(),
+          includes: "monitoring",
+          ...(pageProps.search && { search: pageProps.search }),
+          ...(pageProps.sumdanId && { sumdanId: pageProps.sumdanId }),
+          ...(pageProps.backdate && { backdate: pageProps.backdate }),
+          ...(pageProps.jenisPembiayaanId && {
+            jenisPembiayaanId: pageProps.jenisPembiayaanId,
+          }),
+          ...(pageProps.agentFrontingId && {
+            agentFrontingId: pageProps.agentFrontingId,
+          }),
+          ...(pageProps.dropping_status && {
+            dropping_status: pageProps.dropping_status,
+          }),
+          ...(pageProps.groupskep && {
+            groupskep: pageProps.groupskep,
+          }),
+          // includes: "true",
+        });
 
-      const res = await fetch(`/api/dapem?${params.toString()}`, { signal });
-      if (!res.ok) throw new Error("Gagal memuat data monitoring.");
-      const json = await res.json();
-      if (signal?.aborted) return;
-      setPageProps((prev) => ({
-        ...prev,
-        data: json.data || [],
-        total: json.total || 0,
-      }));
-    } catch (err) {
-      if (!signal?.aborted) {
-        console.error("Gagal memuat data monitoring:", err);
+        const res = await fetch(`/api/dapem?${params.toString()}`, { signal });
+        if (!res.ok) throw new Error("Gagal memuat data monitoring.");
+        const json = await res.json();
+        if (signal?.aborted) return;
+        setPageProps((prev) => ({
+          ...prev,
+          data: json.data || [],
+          total: json.total || 0,
+        }));
+      } catch (err) {
+        if (!signal?.aborted) {
+          console.error("Gagal memuat data monitoring:", err);
+        }
+      } finally {
+        if (!signal?.aborted) setLoading(false);
       }
-    } finally {
-      if (!signal?.aborted) setLoading(false);
-    }
-  }, [
-    pageProps.page,
-    pageProps.limit,
-    pageProps.search,
-    pageProps.sumdanId,
-    pageProps.jenisPembiayaanId,
-    pageProps.agentFrontingId,
-    pageProps.backdate,
-    pageProps.dropping_status,
-    pageProps.groupskep,
-  ]);
+    },
+    [
+      pageProps.page,
+      pageProps.limit,
+      pageProps.search,
+      pageProps.sumdanId,
+      pageProps.jenisPembiayaanId,
+      pageProps.agentFrontingId,
+      pageProps.backdate,
+      pageProps.dropping_status,
+      pageProps.groupskep,
+    ],
+  );
 
   // Debouncer pencarian
   useEffect(() => {
@@ -232,7 +235,9 @@ export default function Page() {
 
   const calculatedDetails = useMemo(
     () =>
-      new Map(pageProps.data.map((record) => [record.id, GetDetailDapem(record)])),
+      new Map(
+        pageProps.data.map((record) => [record.id, GetDetailDapem(record)]),
+      ),
     [pageProps.data],
   );
 
@@ -635,9 +640,7 @@ export default function Page() {
                 icon={<FolderOutlined />}
                 type="primary"
                 size="small"
-                onClick={() =>
-                  void openDapemDetails(record)
-                }
+                onClick={() => void openDapemDetails(record)}
                 loading={detailLoading}
               />
             </Tooltip>
@@ -995,6 +998,7 @@ export default function Page() {
           data={selected.selected}
           key={"detail" + selected.selected.id}
           allowprogres
+          allowfiles={crossAccess("detail", "/nominatif")}
         />
       )}
       <ViewFiles
@@ -1188,7 +1192,8 @@ const PrintContractSubmission = ({
         }).then((r) => r.json());
         if (detailRes.status !== 200 || !detailRes.data) {
           hook.error({
-            content: detailRes.msg || "Gagal memuat data lengkap untuk cetak akad",
+            content:
+              detailRes.msg || "Gagal memuat data lengkap untuk cetak akad",
           });
           return;
         }
